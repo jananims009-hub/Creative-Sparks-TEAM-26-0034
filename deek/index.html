@@ -1,0 +1,2843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>The World's Most Useless Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   THE WORLD'S MOST USELESS COMPANY
+   Team: CREATIVE SPARKS · TEAM-26-0034
+   Experimental Luxury + Creative Humor + Cinematic Rooms
+   ========================================================= */
+
+:root {
+  /* Color format — warm ink, porcelain, champagne gold, deep olive */
+  --black: #0D0C0B;
+  --ivory: #F6F1E8;
+  --lime: #E2C15A;
+  --forest: #1A241C;
+  --silver: #A39E94;
+  --white: #FFFFFF;
+  --ink: #161412;
+  --mist: #EDE6D9;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-serif: "Fraunces", "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-duration: 0.9s;
+  --nav-size: 56px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+
+body {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  cursor: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lime);
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), background 0.25s, border-radius 0.25s;
+  mix-blend-mode: difference;
+  will-change: transform, width, height;
+}
+.cursor.expanded {
+  width: 64px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--lime);
+  mix-blend-mode: normal;
+}
+.cursor.expanded::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: 0.04em;
+}
+.cursor-follower {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(199, 255, 53, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out), opacity 0.3s;
+  will-change: transform;
+}
+@media (hover: none) {
+  .cursor, .cursor-follower { display: none !important; }
+  body { cursor: auto; }
+}
+
+/* Film grain + vignette */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.5s steps(2) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0,0); }
+  10% { transform: translate(-2%, -3%); }
+  30% { transform: translate(3%, 1%); }
+  50% { transform: translate(-1%, 4%); }
+  70% { transform: translate(2%, -2%); }
+  90% { transform: translate(-3%, 1%); }
+}
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8999;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.45) 100%);
+}
+
+/* Loading screen */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s var(--ease-out), visibility 0.8s;
+}
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-text {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 1.5rem;
+}
+.loader-bar {
+  width: min(280px, 70vw);
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+.loader-bar span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--lime);
+  transition: width 0.4s var(--ease-out);
+}
+.loader-percent {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--silver);
+  font-variant-numeric: tabular-nums;
+}
+
+/* App shell */
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Screens container */
+.screens {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+.screen-inner {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(var(--safe-top) + 1.5rem) 1.5rem calc(var(--safe-bottom) + 5.5rem);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .screen-inner {
+    padding: calc(var(--safe-top) + 2rem) 3rem calc(var(--safe-bottom) + 5.5rem);
+  }
+}
+@media (min-width: 1200px) {
+  .screen-inner {
+    padding: calc(var(--safe-top) + 2.5rem) 5rem calc(var(--safe-bottom) + 5.5rem);
+  }
+}
+
+/* Transition curtain */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  pointer-events: none;
+  display: flex;
+}
+.curtain-panel {
+  flex: 1;
+  background: var(--lime);
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition: transform 0.55s var(--ease-in-out);
+}
+.curtain.forward .curtain-panel { transform-origin: center bottom; }
+.curtain.backward .curtain-panel { transform-origin: center top; }
+.curtain.covering .curtain-panel {
+  transform: scaleY(1);
+}
+.curtain.covering.forward .curtain-panel { transform-origin: center bottom; }
+.curtain.covering.backward .curtain-panel { transform-origin: center top; }
+.curtain.revealing .curtain-panel {
+  transform: scaleY(0);
+}
+.curtain.revealing.forward .curtain-panel { transform-origin: center top; }
+.curtain.revealing.backward .curtain-panel { transform-origin: center bottom; }
+.curtain-panel:nth-child(1) { transition-delay: 0s; }
+.curtain-panel:nth-child(2) { transition-delay: 0.03s; }
+.curtain-panel:nth-child(3) { transition-delay: 0.06s; }
+.curtain-panel:nth-child(4) { transition-delay: 0.09s; }
+.curtain-panel:nth-child(5) { transition-delay: 0.12s; }
+
+/* Persistent UI */
+.ui-chrome {
+  position: fixed;
+  z-index: 4000;
+  pointer-events: none;
+}
+.ui-chrome > * { pointer-events: auto; }
+
+/* Progress indicator */
+.progress {
+  position: fixed;
+  bottom: calc(var(--safe-bottom) + 1.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 4000;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--silver);
+}
+.progress-num {
+  font-variant-numeric: tabular-nums;
+  min-width: 4.5ch;
+  text-align: center;
+  position: relative;
+  height: 1.2em;
+  overflow: hidden;
+}
+.progress-num span {
+  display: block;
+  transition: transform 0.5s var(--ease-out);
+}
+.progress-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+.progress-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(185,185,185,0.35);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  padding: 0;
+}
+.progress-dot.active {
+  background: var(--lime);
+  transform: scale(1.35);
+}
+.progress-dot:hover { background: var(--lime); }
+.progress-dot:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+/* Nav arrows */
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--nav-size);
+  height: var(--nav-size);
+  border-radius: 50%;
+  border: 1px solid rgba(245,240,232,0.25);
+  background: rgba(16,16,16,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ivory);
+  cursor: pointer;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease-out);
+  min-width: 48px;
+  min-height: 48px;
+}
+.nav-arrow:hover {
+  border-color: var(--lime);
+  background: rgba(226,193,90,0.12);
+  transform: translateY(-50%) scale(1.08);
+}
+.nav-arrow:active { transform: translateY(-50%) scale(0.96); }
+.nav-arrow:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.nav-arrow.prev { left: 1rem; }
+.nav-arrow.next { right: 1rem; }
+.nav-arrow svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  transition: transform 0.35s var(--ease-out);
+}
+.nav-arrow.prev:hover svg { transform: translateX(-3px); }
+.nav-arrow.next:hover svg { transform: translateX(3px); }
+.nav-arrow.disabled {
+  opacity: 0.25;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .nav-arrow.prev { left: 1.75rem; }
+  .nav-arrow.next { right: 1.75rem; }
+}
+
+/* Cart badge */
+.cart-btn {
+  position: fixed;
+  top: calc(var(--safe-top) + 1.25rem);
+  right: 1.25rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(245,240,232,0.2);
+  background: rgba(16,16,16,0.6);
+  backdrop-filter: blur(12px);
+  color: var(--ivory);
+  cursor: pointer;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.cart-btn:hover {
+  border-color: var(--lime);
+  background: rgba(226,193,90,0.1);
+  transform: scale(1.06);
+}
+.cart-btn:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.cart-btn svg { width: 20px; height: 20px; }
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--lime);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  transform: scale(0);
+  transition: transform 0.35s var(--ease-out);
+}
+.cart-count.show { transform: scale(1); }
+.cart-count.bump { animation: badgeBump 0.4s var(--ease-out); }
+@keyframes badgeBump {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  70% { transform: scale(0.9); }
+}
+
+/* Sound label */
+.sound-label {
+  position: fixed;
+  top: calc(var(--safe-top) + 1.5rem);
+  left: 1.25rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--silver);
+  z-index: 4000;
+  opacity: 0.7;
+  pointer-events: none;
+}
+/* Persistent team footer — always visible */
+.team-bar {
+  position: fixed;
+  bottom: calc(var(--safe-bottom) + 3.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3990;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver);
+  opacity: 0.75;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: center;
+  padding: 0 0.5rem;
+}
+.team-bar span {
+  color: var(--lime);
+  opacity: 0.95;
+}
+@media (max-width: 480px) {
+  .team-bar { font-size: 0.55rem; letter-spacing: 0.1em; bottom: calc(var(--safe-bottom) + 3.9rem); }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-out), background 0.3s, color 0.3s, border-color 0.3s;
+  min-height: 48px;
+  line-height: 1.2;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.btn-primary {
+  background: var(--lime);
+  color: var(--black);
+  border-color: var(--lime);
+}
+.btn-primary:hover {
+  transform: scale(1.04);
+  background: #edd078;
+}
+.btn-primary .btn-text,
+.btn-primary .btn-text-hover {
+  display: block;
+  transition: transform 0.35s var(--ease-out), opacity 0.35s;
+}
+.btn-primary .btn-text-hover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(80%);
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-primary:hover .btn-text {
+  transform: translateY(-120%);
+  opacity: 0;
+}
+.btn-primary:hover .btn-text-hover {
+  transform: translateY(-50%);
+  opacity: 1;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ivory);
+  border-color: rgba(245,240,232,0.35);
+}
+.btn-ghost:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+  transform: scale(1.03);
+}
+.btn-dark {
+  background: var(--black);
+  color: var(--ivory);
+  border-color: var(--black);
+}
+.btn-dark:hover {
+  background: #1a1a1a;
+  transform: scale(1.03);
+}
+
+/* Typography helpers */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+}
+.sans { font-family: var(--font-sans); }
+
+/* Reveal masks */
+.reveal-line {
+  overflow: hidden;
+  display: block;
+}
+.reveal-line > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.9s var(--ease-out);
+}
+.screen.active .reveal-line > span {
+  transform: translateY(0);
+}
+.screen.active .reveal-line:nth-child(1) > span { transition-delay: 0.15s; }
+.screen.active .reveal-line:nth-child(2) > span { transition-delay: 0.25s; }
+.screen.active .reveal-line:nth-child(3) > span { transition-delay: 0.35s; }
+.screen.active .reveal-line:nth-child(4) > span { transition-delay: 0.45s; }
+
+/* ========== SCREEN 01 – GRAND ENTRANCE ========== */
+.screen-01 {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(226,193,90,0.1) 0%, transparent 58%),
+    radial-gradient(ellipse 45% 40% at 90% 80%, rgba(26,36,28,0.45) 0%, transparent 50%),
+    var(--black);
+  color: var(--ivory);
+}
+.s01-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+  gap: 0;
+}
+.s01-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 160px;
+  margin-bottom: 1rem;
+  perspective: 1400px;
+  order: -1;
+}
+@media (min-width: 768px) {
+  .s01-visual { min-height: 200px; margin-bottom: 1.25rem; }
+}
+.s01-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.s01-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 0.9rem;
+}
+.s01-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.35rem, 8vw, 4.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.s01-title .outline {
+  -webkit-text-stroke: 1.35px var(--ivory);
+  color: transparent;
+  display: block;
+}
+.s01-title .fill-lime {
+  color: var(--lime);
+  display: block;
+}
+.s01-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  color: var(--mist);
+  margin-bottom: 0.9rem;
+  max-width: 26ch;
+}
+.s01-desc {
+  font-size: clamp(0.86rem, 1.3vw, 1rem);
+  color: var(--silver);
+  max-width: 40ch;
+  margin-bottom: 1.6rem;
+  line-height: 1.7;
+}
+.s01-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+.s01-est {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  color: var(--silver);
+  margin-top: 1.6rem;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.s01-est::before,
+.s01-est::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--lime);
+  opacity: 0.5;
+}
+
+/* 3D sculpture */
+.product-box {
+  width: min(170px, 40vw);
+  height: min(170px, 40vw);
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-28deg) rotateX(16deg);
+  transition: transform 0.15s linear;
+  will-change: transform;
+  filter: drop-shadow(0 22px 36px rgba(226,193,90,0.2));
+}
+.floating-obj {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: transform 0.2s linear;
+  will-change: transform;
+}
+.floating-obj svg { width: 100%; height: 100%; }
+
+/* ========== SCREEN 02 – PHILOSOPHY ========== */
+.screen-02 {
+  background: var(--ivory);
+  color: var(--black);
+}
+.s02-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  align-content: center;
+}
+@media (min-width: 900px) {
+  .s02-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+.s02-heading {
+  font-size: clamp(2rem, 5.5vw, 3.8rem);
+  line-height: 1.05;
+  margin-bottom: 2rem;
+  color: var(--forest);
+}
+.s02-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.s02-beat {
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  line-height: 1.7;
+  color: #2a2a2a;
+  max-width: 42ch;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.screen.active .s02-beat {
+  opacity: 1;
+  transform: translateY(0);
+}
+.screen.active .s02-beat:nth-child(1) { transition-delay: 0.2s; }
+.screen.active .s02-beat:nth-child(2) { transition-delay: 0.4s; }
+.screen.active .s02-beat:nth-child(3) { transition-delay: 0.6s; }
+.s02-emblem-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.company-emblem {
+  width: min(280px, 70vw);
+  height: min(280px, 70vw);
+  position: relative;
+}
+.emblem-ring {
+  position: absolute;
+  inset: 0;
+  animation: spin 28s linear infinite;
+}
+.emblem-ring text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  fill: var(--forest);
+  text-transform: uppercase;
+}
+.emblem-core {
+  position: absolute;
+  inset: 22%;
+  border: 1px solid var(--forest);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16,59,40,0.04);
+}
+.emblem-mono {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: var(--forest);
+  letter-spacing: -0.02em;
+}
+.emblem-spin {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  border: 1px dashed rgba(16,59,40,0.4);
+  border-radius: 50%;
+  animation: spin 12s linear infinite reverse;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== SCREEN 03 – COLLECTION ========== */
+.screen-03 {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.s03-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.s03-heading {
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  margin-bottom: 0.5rem;
+}
+.s03-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--lime);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+}
+.gallery {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1rem 0.25rem 2rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.gallery::-webkit-scrollbar { display: none; }
+@media (min-width: 1100px) {
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    overflow: visible;
+    padding: 1.5rem 0;
+  }
+}
+.product-card {
+  flex: 0 0 min(260px, 78vw);
+  scroll-snap-align: center;
+  background: rgba(16,16,16,0.35);
+  border: 1px solid rgba(245,240,232,0.12);
+  border-radius: 12px;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: transform 0.4s var(--ease-out), border-color 0.3s, background 0.3s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.product-card:hover {
+  border-color: rgba(226,193,90,0.4);
+  background: rgba(16,16,16,0.55);
+}
+.product-plinth {
+  width: 100%;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+.product-plinth svg {
+  width: 110px;
+  height: 110px;
+  transition: transform 0.4s var(--ease-out);
+}
+.product-card:hover .product-plinth svg {
+  transform: translateY(-8px) scale(1.05);
+}
+.product-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+  color: var(--ivory);
+}
+.product-desc {
+  font-size: 0.8rem;
+  color: var(--silver);
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+  flex: 1;
+}
+.product-price {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--lime);
+  margin-bottom: 1rem;
+}
+.useless-index {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.product-card:hover .useless-index { opacity: 1; }
+.useless-bar {
+  width: 48px;
+  height: 3px;
+  background: rgba(226,193,90,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.useless-bar span {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  width: 0;
+  transition: width 0.6s var(--ease-out);
+}
+.product-card:hover .useless-bar span { width: var(--index); }
+
+/* ========== SCREEN 04 – PRODUCT EXPERIENCE ========== */
+.screen-04 {
+  background: var(--black);
+  color: var(--ivory);
+}
+.s04-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .s04-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+.s04-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.s04-stage {
+  width: min(320px, 80vw);
+  height: min(320px, 80vw);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(226,193,90,0.12) 0%, transparent 65%);
+}
+.s04-stage::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: 1px solid rgba(226,193,90,0.15);
+  animation: pulseRing 4s ease-in-out infinite;
+}
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.06); opacity: 0.2; }
+}
+.s04-product-art {
+  width: 200px;
+  height: 200px;
+  transition: transform 0.15s linear, opacity 0.4s;
+  will-change: transform;
+}
+.s04-product-art svg { width: 100%; height: 100%; }
+.s04-thumbs {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.s04-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid rgba(245,240,232,0.2);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  padding: 6px;
+}
+.s04-thumb svg { width: 100%; height: 100%; }
+.s04-thumb:hover, .s04-thumb.active {
+  border-color: var(--lime);
+  background: rgba(226,193,90,0.1);
+  transform: scale(1.08);
+}
+.s04-thumb:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.s04-info { max-width: 480px; }
+.s04-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 0.5rem;
+}
+.s04-tag {
+  font-size: 0.95rem;
+  color: var(--silver);
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+.s04-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--lime);
+  margin-bottom: 1.5rem;
+}
+.s04-specs {
+  list-style: none;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.s04-specs li {
+  font-size: 0.85rem;
+  color: var(--silver);
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.s04-specs li strong {
+  color: var(--ivory);
+  font-weight: 500;
+  min-width: 110px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ========== SCREEN 05 – CART ========== */
+.screen-05 {
+  background: var(--ivory);
+  color: var(--black);
+}
+.s05-heading {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  color: var(--forest);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+.s05-sub {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #444;
+  margin-bottom: 2rem;
+}
+.cart-panel {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+.cart-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.cart-empty p {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(16,16,16,0.04);
+  border: 1px solid rgba(16,16,16,0.08);
+  border-radius: 10px;
+}
+.cart-item-art {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  border-radius: 8px;
+  padding: 8px;
+}
+.cart-item-art svg { width: 100%; height: 100%; }
+.cart-item-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+.cart-item-price {
+  font-size: 0.85rem;
+  color: #555;
+}
+.cart-item-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(16,16,16,0.2);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+.qty-btn:hover {
+  border-color: var(--forest);
+  background: rgba(16,59,40,0.08);
+}
+.qty-btn:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+.qty-val {
+  min-width: 1.5ch;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.remove-btn {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.remove-btn:hover { color: #c44; }
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(16,16,16,0.12);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.cart-total span:last-child { color: var(--forest); }
+.cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* Checkout overlay */
+.checkout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  background: rgba(16,16,16,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+  padding: 1.5rem;
+}
+.checkout-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+.checkout-card {
+  background: var(--ivory);
+  color: var(--black);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.checkout-status {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  min-height: 1.6em;
+}
+.checkout-success h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+  color: var(--forest);
+}
+.checkout-success p {
+  font-size: 0.95rem;
+  color: #444;
+  margin-bottom: 0.5rem;
+  line-height: 1.55;
+}
+.receipt {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px dashed rgba(16,59,40,0.35);
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.8rem;
+  background: rgba(16,59,40,0.04);
+}
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+.receipt-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--forest);
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.confetti span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--lime);
+  opacity: 0;
+  animation: confettiFall 2.5s ease-out forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY( 100%) rotate(360deg); opacity: 0; }
+}
+
+/* ========== SCREEN 06 – FINALE ========== */
+.screen-06 {
+  background: var(--lime);
+  color: var(--black);
+}
+.s06-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.s06-logo {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 2rem;
+}
+.s06-logo svg {
+  width: 100%;
+  height: 100%;
+}
+.s06-logo .draw-path {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: stroke-dashoffset 1.8s var(--ease-out);
+}
+.screen.active .s06-logo .draw-path {
+  stroke-dashoffset: 0;
+}
+.s06-heading {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+.s06-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  margin-bottom: 2.5rem;
+  max-width: 36ch;
+}
+.s06-footer {
+  margin-top: auto;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(11,12,14,0.7);
+  line-height: 1.75;
+  border: 1px solid rgba(11,12,14,0.18);
+  border-radius: 12px;
+  background: rgba(11,12,14,0.05);
+  width: 100%;
+  max-width: 420px;
+}
+.s06-footer strong {
+  display: block;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--black);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+  font-size: 0.78rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: calc(var(--safe-bottom) + 5.5rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--lime);
+  color: var(--black);
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  z-index: 7000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, transform 0.35s var(--ease-out), visibility 0.35s;
+  white-space: nowrap;
+  max-width: 90vw;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Easter egg overlay */
+.easter-egg {
+  position: fixed;
+  inset: 0;
+  z-index: 15000;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0.5s;
+  text-align: center;
+  padding: 2rem;
+}
+.easter-egg.show {
+  opacity: 1;
+  visibility: visible;
+}
+.easter-egg h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--lime);
+  margin-bottom: 1rem;
+}
+.easter-egg p {
+  color: var(--silver);
+  margin-bottom: 2rem;
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+.hidden { display: none !important; }
+
+/* Mobile refinements */
+@media (max-width: 600px) {
+  .nav-arrow {
+    width: 48px;
+    height: 48px;
+    bottom: calc(var(--safe-bottom) + 4.5rem);
+    top: auto;
+    transform: none;
+  }
+  .nav-arrow.prev { left: 1rem; }
+  .nav-arrow.next { right: 1rem; }
+  .nav-arrow:hover { transform: scale(1.05); }
+  .progress { bottom: calc(var(--safe-bottom) + 1.25rem); }
+  .s01-title { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+}
+
+/* Editorial layouts for the entrance and philosophy screens */
+.screen-01 .screen-inner {
+  padding-bottom: calc(var(--safe-bottom) + 6.5rem);
+}
+.screen-01 .screen-inner,
+.screen-02 .screen-inner {
+  padding-left: clamp(6rem, 12vw, 8rem);
+  padding-right: clamp(6rem, 12vw, 8rem);
+}
+.s01-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.92fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  max-width: 1260px;
+  min-height: 100%;
+  height: auto;
+  text-align: left;
+}
+.s01-text {
+  align-items: flex-start;
+  text-align: left;
+}
+.s01-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  letter-spacing: 0.2em;
+}
+.s01-kicker::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--lime);
+}
+.s01-title {
+  max-width: 11ch;
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 6.3vw, 6rem);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-align: left;
+}
+.s01-title .outline {
+  -webkit-text-stroke-width: 1px;
+}
+.s01-tagline {
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+.s01-desc {
+  max-width: 43ch;
+}
+.s01-actions {
+  justify-content: flex-start;
+}
+.s01-est {
+  margin-top: 1.2rem;
+}
+.s01-visual {
+  order: initial;
+  min-height: min(52vw, 500px);
+  margin: 0;
+  isolation: isolate;
+}
+.s01-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(82%, 410px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(226,193,90,0.22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(226,193,90,0.025), 0 0 90px rgba(226,193,90,0.08);
+}
+.product-box {
+  width: min(230px, 34vw);
+  height: min(230px, 34vw);
+}
+.screen-02 .screen-inner {
+  padding-bottom: calc(var(--safe-bottom) + 6.5rem);
+}
+.s02-layout {
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  max-width: 1120px;
+  height: auto;
+  min-height: 100%;
+  align-content: center;
+}
+.s02-layout > div:first-child {
+  position: relative;
+}
+.s02-layout > div:first-child::before {
+  content: "OUR PHILOSOPHY  /  02";
+  display: block;
+  margin-bottom: 0.8rem;
+  color: #947735;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.s02-heading {
+  max-width: 14ch;
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
+  font-family: var(--font-serif);
+  font-size: clamp(2.55rem, 5.1vw, 4.65rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.s02-beats {
+  gap: 1rem;
+}
+.s02-beat {
+  max-width: 48ch;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(148,119,53,0.42);
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+  line-height: 1.65;
+}
+.company-emblem {
+  width: min(300px, 28vw);
+  height: min(300px, 28vw);
+}
+
+@media (max-width: 760px) {
+  .screen-01 .screen-inner,
+  .screen-02 .screen-inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .s01-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    align-content: center;
+    justify-items: center;
+  }
+  .s01-text {
+    align-items: center;
+    text-align: center;
+  }
+  .s01-title {
+    max-width: 12ch;
+    font-size: clamp(2.9rem, 10.5vw, 4.4rem);
+    text-align: center;
+  }
+  .s01-kicker {
+    justify-content: center;
+  }
+  .s01-desc {
+    max-width: 38ch;
+  }
+  .s01-actions {
+    justify-content: center;
+  }
+  .s01-est {
+    margin-top: 0.9rem;
+  }
+  .s01-visual {
+    min-height: clamp(135px, 24vh, 210px);
+    width: min(100%, 430px);
+  }
+  .product-box {
+    width: clamp(112px, 24vw, 180px);
+    height: clamp(112px, 24vw, 180px);
+  }
+  .floating-obj {
+    transform: scale(0.78);
+  }
+  .s02-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-content: start;
+    padding-block: clamp(1rem, 3vh, 2rem);
+  }
+  .s02-heading {
+    font-size: clamp(2.35rem, 8.6vw, 3.6rem);
+  }
+  .s02-emblem-wrap {
+    min-height: 150px;
+  }
+  .company-emblem {
+    width: clamp(145px, 35vw, 210px);
+    height: clamp(145px, 35vw, 210px);
+  }
+}
+
+@media (max-width: 900px) {
+  .s02-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    align-content: start;
+    padding-block: clamp(1rem, 3vh, 2rem);
+  }
+  .s02-heading {
+    max-width: none;
+    margin-bottom: 1rem;
+    font-size: clamp(2.2rem, 4.8vw, 3.2rem);
+  }
+  .s02-beats { gap: 0.6rem; }
+  .s02-beat { font-size: 0.95rem; line-height: 1.5; }
+  .s02-emblem-wrap {
+    min-height: 125px;
+  }
+  .company-emblem {
+    width: clamp(120px, 24vw, 165px);
+    height: clamp(120px, 24vw, 165px);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .s01-title {
+    max-width: 100%;
+    font-size: clamp(2.3rem, 4.6vw, 3.4rem);
+  }
+  .s01-visual {
+    min-height: min(42vw, 380px);
+  }
+  .product-box {
+    width: min(190px, 28vw);
+    height: min(190px, 28vw);
+  }
+}
+
+/* Distinct art direction for the first two rooms */
+.screen-01 {
+  background:
+    radial-gradient(ellipse 42% 70% at 78% 48%, rgba(226,193,90,0.12), transparent 72%),
+    linear-gradient(115deg, #0d0c0b 0%, #11100d 58%, #171710 100%);
+}
+.s01-title {
+  max-width: 12ch;
+  font-size: clamp(3.5rem, 6vw, 5.8rem);
+  line-height: 0.9;
+}
+.s01-title .outline {
+  -webkit-text-stroke-color: var(--lime);
+}
+.s01-tagline {
+  color: var(--lime);
+}
+.s01-visual {
+  min-height: min(48vw, 470px);
+  overflow: hidden;
+  border: 1px solid rgba(226,193,90,0.2);
+  border-radius: 48% 48% 0.75rem 0.75rem;
+  background:
+    linear-gradient(150deg, rgba(226,193,90,0.08), transparent 48%),
+    radial-gradient(ellipse at 50% 50%, rgba(226,193,90,0.07), transparent 68%);
+}
+.s01-visual::before {
+  width: min(72%, 370px);
+  border-color: rgba(226,193,90,0.28);
+  box-shadow: 0 0 0 18px rgba(226,193,90,0.025), 0 0 80px rgba(226,193,90,0.1);
+}
+.s01-visual::after {
+  content: "THE NOTHING ENGINE  /  POWERED BY NOTHING";
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(246,241,232,0.65);
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+.s01-visual .product-box {
+  filter: drop-shadow(0 26px 48px rgba(226,193,90,0.26));
+}
+.s01-visual .product-box {
+  width: min(250px, 42vw);
+  height: min(250px, 42vw);
+  transform-style: preserve-3d;
+  transform: rotateX(-12deg) rotateY(-22deg);
+  filter: drop-shadow(0 25px 35px rgba(226,193,90,0.14));
+}
+.sculpture-orbit {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(226,193,90,0.72);
+  border-radius: 50%;
+  box-shadow: inset 0 0 12px rgba(226,193,90,0.08), 0 0 12px rgba(226,193,90,0.08);
+  transform-style: preserve-3d;
+}
+.orbit-one {
+  transform: rotateY(68deg) rotateX(18deg);
+  animation: orbitSpinOne 16s linear infinite;
+}
+.orbit-two {
+  inset: 3%;
+  border-color: rgba(246,241,232,0.58);
+  transform: rotateX(68deg) rotateZ(-24deg);
+  animation: orbitSpinTwo 21s linear infinite reverse;
+}
+.orbit-three {
+  inset: 20%;
+  border-color: rgba(226,193,90,0.42);
+  transform: rotateY(-62deg) rotateX(58deg);
+  animation: orbitSpinThree 13s linear infinite;
+}
+.sculpture-spine {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  width: 2px;
+  height: 86%;
+  transform: translateX(-50%) rotateZ(24deg);
+  background: linear-gradient(180deg, transparent, var(--lime) 20%, #fff1bd 50%, var(--lime) 80%, transparent);
+  box-shadow: 0 0 16px rgba(226,193,90,0.7);
+}
+.sculpture-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) translateZ(32px);
+  border: 1px solid rgba(255,244,204,0.8);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255,255,255,0.95), transparent 13%),
+    radial-gradient(circle at 38% 30%, #f5df9b, #b88d32 48%, #3b2e14 78%);
+  box-shadow: 0 0 22px rgba(226,193,90,0.45), inset -10px -12px 20px rgba(13,12,11,0.55), inset 5px 5px 12px rgba(255,255,255,0.35);
+}
+.sculpture-core span {
+  color: rgba(30,24,12,0.84);
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  font-weight: 600;
+  font-style: italic;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.3);
+}
+.sculpture-satellite {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255,245,210,0.9);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff9df, #d6aa4c 55%, #493613);
+  box-shadow: 0 0 14px rgba(226,193,90,0.8);
+}
+.satellite-one { left: 13%; top: 31%; transform: translateZ(38px); }
+.satellite-two { right: 12%; top: 61%; width: 9px; height: 9px; transform: translateZ(-30px); }
+.satellite-three { left: 45%; bottom: 5%; width: 7px; height: 7px; transform: translateZ(52px); }
+@keyframes orbitSpinOne {
+  from { transform: rotateY(68deg) rotateX(18deg) rotateZ(0deg); }
+  to { transform: rotateY(68deg) rotateX(18deg) rotateZ(360deg); }
+}
+@keyframes orbitSpinTwo {
+  from { transform: rotateX(68deg) rotateZ(-24deg); }
+  to { transform: rotateX(68deg) rotateZ(336deg); }
+}
+@keyframes orbitSpinThree {
+  from { transform: rotateY(-62deg) rotateX(58deg) rotateZ(0deg); }
+  to { transform: rotateY(-62deg) rotateX(58deg) rotateZ(360deg); }
+}
+.screen-02 {
+  background:
+    radial-gradient(ellipse 50% 60% at 70% 45%, rgba(226,193,90,0.08), transparent 75%),
+    var(--ivory);
+}
+.s02-layout {
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.75fr);
+  gap: clamp(3rem, 8vw, 7rem);
+}
+.s02-emblem-wrap {
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid rgba(226,193,90,0.35);
+  border-radius: 48% 48% 0.75rem 0.75rem;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(226,193,90,0.16), transparent 45%),
+    linear-gradient(155deg, #26352a, #111a14 76%);
+  box-shadow: 0 24px 70px rgba(26,36,28,0.15);
+}
+.s02-emblem-wrap::before {
+  content: "";
+  position: absolute;
+  width: min(82%, 350px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(226,193,90,0.28);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(226,193,90,0.035);
+}
+.s02-emblem-wrap::after {
+  content: "A COMPANY WITH NO PURPOSE";
+  position: absolute;
+  bottom: 1.4rem;
+  color: rgba(246,241,232,0.65);
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+.s02-emblem-wrap .company-emblem {
+  z-index: 1;
+}
+.s02-emblem-wrap .emblem-ring text {
+  fill: var(--ivory);
+}
+.s02-emblem-wrap .emblem-core {
+  border-color: rgba(226,193,90,0.72);
+  background: rgba(13,12,11,0.32);
+}
+.s02-emblem-wrap .emblem-mono {
+  color: var(--lime);
+}
+.s02-emblem-wrap .emblem-spin {
+  border-color: rgba(226,193,90,0.42);
+}
+.screen-01 .screen-inner,
+.screen-02 .screen-inner {
+  padding-left: clamp(4rem, 8vw, 6rem);
+  padding-right: clamp(4rem, 8vw, 6rem);
+}
+
+@media (max-width: 900px) {
+  .s01-title {
+    max-width: 100%;
+    font-size: clamp(2.5rem, 5.4vw, 3.6rem);
+  }
+  .s01-visual {
+    min-height: clamp(165px, 25vh, 225px);
+  }
+  .s02-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s02-emblem-wrap {
+    min-height: clamp(180px, 26vh, 225px);
+    border-radius: 40% 40% 0.75rem 0.75rem;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .s02-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 0.72fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-content: center;
+  }
+  .s02-emblem-wrap {
+    min-height: min(44vh, 320px);
+    border-radius: 44% 44% 0.75rem 0.75rem;
+  }
+  .company-emblem {
+    width: min(220px, 24vw);
+    height: min(220px, 24vw);
+  }
+}
+
+@media (max-width: 600px) {
+  .screen-01 .screen-inner,
+  .screen-02 .screen-inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .s01-title {
+    font-size: clamp(2.7rem, 10.5vw, 3.5rem);
+  }
+  .s01-visual {
+    min-height: clamp(165px, 23vh, 200px);
+  }
+  .s01-visual::after {
+    bottom: 0.7rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.11em;
+  }
+  .s01-visual .product-box {
+    width: clamp(145px, 40vw, 185px);
+    height: clamp(145px, 40vw, 185px);
+  }
+  .s02-emblem-wrap {
+    min-height: 170px;
+  }
+}
+</style>
+</head>
+<body>
+<!-- Custom cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+<!-- Grain & vignette -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-text">Preparing absolutely nothing</div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <div class="loader-percent" id="loaderPercent">0%</div>
+</div>
+
+<!-- Transition curtain -->
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+</div>
+
+<!-- Persistent UI -->
+<div class="sound-label">Sound: OFF (as always)</div>
+<div class="team-bar" aria-label="Team credits">CREATIVE SPARKS · <span>TEAM-26-0034</span></div>
+<button class="cart-btn" id="cartBtn" aria-label="Open cart">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M6 6h15l-1.5 9h-12z"/>
+    <circle cx="9" cy="20" r="1"/>
+    <circle cx="18" cy="20" r="1"/>
+    <path d="M6 6L5 3H2"/>
+  </svg>
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<button class="nav-arrow prev" id="prevBtn" aria-label="Previous room">
+  <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+</button>
+<button class="nav-arrow next" id="nextBtn" aria-label="Next room">
+  <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+</button>
+
+<div class="progress" id="progress" aria-label="Page progress">
+  <div class="progress-num"><span id="progressNum">01 / 06</span></div>
+  <div class="progress-dots" id="progressDots"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Easter egg -->
+<div class="easter-egg" id="easterEgg">
+  <h2>Congratulations, you've achieved nothing.</h2>
+  <p>Five clicks. Zero progress. Peak performance.</p>
+  <button class="btn btn-primary" id="easterClose">
+    <span class="btn-text">Return to nothing</span>
+    <span class="btn-text-hover">Return to nothing</span>
+  </button>
+</div>
+
+<!-- Checkout overlay -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-card" id="checkoutCard">
+    <div class="checkout-processing" id="checkoutProcessing">
+      <div class="checkout-status" id="checkoutStatus">Locating nothing…</div>
+    </div>
+    <div class="checkout-success hidden" id="checkoutSuccess">
+      <div class="confetti" id="confetti"></div>
+      <h3>Order confirmed</h3>
+      <p>Congratulations! You've successfully purchased something you absolutely did not need.</p>
+      <p>Your money has found a new purpose. Unfortunately, your product hasn't.</p>
+      <div class="receipt" id="receipt"></div>
+      <button class="btn btn-primary" id="checkoutDone">
+        <span class="btn-text">Continue exploring</span>
+        <span class="btn-text-hover">Continue exploring</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Main app -->
+<div id="app">
+  <div class="screens" id="screens">
+
+    <!-- ========== SCREEN 01 ========== -->
+    <section class="screen screen-01 active" data-index="0" aria-label="Grand Entrance">
+      <div class="screen-inner">
+        <div class="s01-content">
+          <div class="s01-text">
+            <p class="s01-kicker reveal-line"><span>Est. 2026 · Room 01</span></p>
+            <h1 class="s01-title">
+              <span class="reveal-line"><span>THE WORLD'S</span></span>
+              <span class="reveal-line"><span class="outline">MOST USELESS</span></span>
+              <span class="reveal-line"><span class="fill-lime">COMPANY.</span></span>
+            </h1>
+            <p class="s01-tagline reveal-line"><span>Making Nothing Worth Everything.</span></p>
+            <p class="s01-desc reveal-line"><span>Welcome to the extraordinary world of unnecessary inventions. Discover products you never needed, never requested and will probably never understand.</span></p>
+            <div class="s01-actions">
+              <button class="btn btn-primary" id="exploreBtn" data-goto="1">
+                <span class="btn-text">Explore the Unnecessary</span>
+                <span class="btn-text-hover">Enter the Gallery</span>
+              </button>
+            </div>
+            <p class="s01-est">A gallery of pointless inventions</p>
+          </div>
+          <div class="s01-visual" id="s01Visual">
+            <div class="product-box" id="productBox" aria-hidden="true">
+              <div class="sculpture-orbit orbit-one"></div>
+              <div class="sculpture-orbit orbit-two"></div>
+              <div class="sculpture-orbit orbit-three"></div>
+              <div class="sculpture-spine"></div>
+              <div class="sculpture-core"><span>0</span></div>
+              <div class="sculpture-satellite satellite-one"></div>
+              <div class="sculpture-satellite satellite-two"></div>
+              <div class="sculpture-satellite satellite-three"></div>
+            </div>
+            <!-- Floating SVGs -->
+            <div class="floating-obj" data-depth="0.3" style="width:36px;height:36px;top:8%;left:12%;">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M8 22c0-6 4-10 12-10s12 4 12 10c0 2-1 4-3 5l-2 6H13l-2-6c-2-1-3-3-3-5z" stroke="#E2C15A" stroke-width="1.2"/><path d="M14 28h12" stroke="#E2C15A" stroke-width="1"/></svg>
+            </div>
+            <div class="floating-obj" data-depth="0.5" style="width:28px;height:40px;top:20%;right:10%;">
+              <svg viewBox="0 0 28 40" fill="none"><rect x="6" y="4" width="16" height="28" rx="2" stroke="#B9B9B9" stroke-width="1.2"/><path d="M10 4V2h8v2" stroke="#B9B9B9" stroke-width="1.2"/><circle cx="14" cy="20" r="3" stroke="#E2C15A" stroke-width="1" stroke-dasharray="2 2"/></svg>
+            </div>
+            <div class="floating-obj" data-depth="0.2" style="width:40px;height:40px;bottom:18%;left:8%;">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#B9B9B9" stroke-width="1.2"/><path d="M20 12v8l5 3" stroke="#E2C15A" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="floating-obj" data-depth="0.6" style="width:32px;height:24px;bottom:12%;right:15%;">
+              <svg viewBox="0 0 32 24" fill="none"><path d="M2 18c4-8 10-12 14-12s10 4 14 12" stroke="#B9B9B9" stroke-width="1.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2" fill="#E2C15A"/></svg>
+            </div>
+            <div class="floating-obj" data-depth="0.4" style="width:30px;height:30px;top:55%;left:5%;">
+              <svg viewBox="0 0 30 30" fill="none"><path d="M4 15h22M15 4v22" stroke="#B9B9B9" stroke-width="1.2"/><circle cx="15" cy="15" r="3" stroke="#E2C15A" stroke-width="1.2"/></svg>
+            </div>
+            <div class="floating-obj" data-depth="0.35" style="width:34px;height:20px;top:12%;right:25%;">
+              <svg viewBox="0 0 34 20" fill="none"><path d="M2 10h30M8 4l-4 6 4 6M26 4l4 6-4 6" stroke="#E2C15A" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN 02 ========== -->
+    <section class="screen screen-02" data-index="1" aria-label="Our Philosophy">
+      <div class="screen-inner">
+        <div class="s02-layout">
+          <div>
+            <h2 class="display s02-heading">
+              <span class="reveal-line"><span>WHY BE USEFUL</span></span>
+              <span class="reveal-line"><span>WHEN YOU CAN BE</span></span>
+              <span class="reveal-line"><span>EXTRAORDINARY?</span></span>
+            </h2>
+            <div class="s02-beats">
+              <p class="s02-beat">We believe the world has enough useful things. That's why we decided to create something completely different.</p>
+              <p class="s02-beat">From bottled silence to invisible umbrellas, our inventions redefine the meaning of unnecessary luxury.</p>
+              <p class="s02-beat">We don't solve problems. We create beautifully packaged reasons to spend money on things you never needed.</p>
+            </div>
+          </div>
+          <div class="s02-emblem-wrap">
+            <div class="company-emblem" id="companyEmblem">
+              <svg class="emblem-ring" viewBox="0 0 200 200">
+                <defs>
+                  <path id="ringPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/>
+                </defs>
+                <text>
+                  <textPath href="#ringPath" startOffset="0%">UNNECESSARY • UNREQUESTED • UNDENIABLY PREMIUM • UNNECESSARY • UNREQUESTED • UNDENIABLY PREMIUM • </textPath>
+                </text>
+              </svg>
+              <div class="emblem-core">
+                <div class="emblem-spin"></div>
+                <span class="emblem-mono">TMUC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN 03 ========== -->
+    <section class="screen screen-03" data-index="2" aria-label="The Useless Collection">
+      <div class="screen-inner">
+        <div class="s03-header">
+          <h2 class="display s03-heading">
+            <span class="reveal-line"><span>MEET YOUR NEXT</span></span>
+            <span class="reveal-line"><span>UNNECESSARY PURCHASE.</span></span>
+          </h2>
+          <p class="s03-sub">A museum of pointless wonders</p>
+        </div>
+        <div class="gallery" id="gallery" role="list">
+          <!-- Product cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN 04 ========== -->
+    <section class="screen screen-04" data-index="3" aria-label="Product Experience">
+      <div class="screen-inner">
+        <div class="s04-layout">
+          <div class="s04-visual">
+            <div class="s04-stage">
+              <div class="s04-product-art" id="s04Art"></div>
+            </div>
+            <div class="s04-thumbs" id="s04Thumbs" role="tablist" aria-label="Select product"></div>
+          </div>
+          <div class="s04-info">
+            <h2 class="s04-name" id="s04Name">Bottled Silence</h2>
+            <p class="s04-tag" id="s04Tag">100% pure silence. Zero sound. Infinite disappointment.</p>
+            <div class="s04-price" id="s04Price">₹999</div>
+            <ul class="s04-specs" id="s04Specs"></ul>
+            <button class="btn btn-primary" id="addToCartBtn">
+              <span class="btn-text">Add to Cart</span>
+              <span class="btn-text-hover">Collect Nothing</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN 05 ========== -->
+    <section class="screen screen-05" data-index="4" aria-label="Shopping Cart">
+      <div class="screen-inner">
+        <h2 class="display s05-heading">YOU'VE COME THIS FAR.<br>WHY NOT BUY NOTHING?</h2>
+        <p class="s05-sub">Your collection of the unnecessary</p>
+        <div class="cart-panel">
+          <div class="cart-empty" id="cartEmpty">
+            <p>Your cart is empty, which is honestly our best-selling product.</p>
+            <button class="btn btn-dark" data-goto="2">
+              <span class="btn-text">Browse the Collection</span>
+            </button>
+          </div>
+          <div class="cart-filled hidden" id="cartFilled">
+            <div class="cart-list" id="cartList"></div>
+            <div class="cart-total">
+              <span>Total</span>
+              <span id="cartTotal">₹0</span>
+            </div>
+            <div class="cart-actions">
+              <button class="btn btn-ghost" data-goto="2" style="border-color:rgba(16,16,16,0.25);color:var(--black);">
+                <span class="btn-text">Continue Browsing</span>
+              </button>
+              <button class="btn btn-primary" id="checkoutBtn">
+                <span class="btn-text">Checkout</span>
+                <span class="btn-text-hover">Buy Nothing</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN 06 ========== -->
+    <section class="screen screen-06" data-index="5" aria-label="Final Experience">
+      <div class="screen-inner">
+        <div class="s06-content">
+          <div class="s06-logo" id="s06Logo">
+            <svg viewBox="0 0 100 100" fill="none">
+              <circle class="draw-path" cx="50" cy="50" r="42" stroke="#101010" stroke-width="1.5"/>
+              <path class="draw-path" d="M32 58 L50 28 L68 58 Z" stroke="#101010" stroke-width="1.5" fill="none"/>
+              <circle class="draw-path" cx="50" cy="50" r="6" stroke="#101010" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h2 class="display s06-heading">
+            <span class="reveal-line"><span>THANK YOU FOR</span></span>
+            <span class="reveal-line"><span>WASTING YOUR TIME</span></span>
+            <span class="reveal-line"><span>BEAUTIFULLY.</span></span>
+          </h2>
+          <p class="s06-sub">Remember, life is too short to buy only useful things.</p>
+          <button class="btn btn-dark" id="exploreAgainBtn" data-goto="0">
+            <span class="btn-text">Explore Again</span>
+            <span class="btn-text-hover">Start Over</span>
+          </button>
+          <div class="s06-footer">
+            <strong>TEAM NAME: CREATIVE SPARKS</strong>
+            <strong>TEAM ID: TEAM-26-0034</strong>
+            <span>© 2026 The World's Most Useless Company. All rights reserved.<br>(Rights not guaranteed to be useful.)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   THE WORLD'S MOST USELESS COMPANY — Application Logic
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  // ---------- Product Data ----------
+  const PRODUCTS = [
+    {
+      id: 'silence',
+      name: 'Bottled Silence',
+      short: 'Pure silence, carefully bottled for absolutely no reason.',
+      tag: '100% pure silence. Zero sound. Infinite disappointment.',
+      price: 999,
+      index: 97,
+      specs: [
+        { label: 'Material', value: 'Absolutely nothing special.' },
+        { label: 'Functionality', value: 'No functionality guaranteed.' },
+        { label: 'Special feature', value: 'Makes no noise.' },
+        { label: 'Luxury rating', value: 'Unnecessarily premium.' }
+      ],
+      svg: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="38" y="28" width="44" height="64" rx="6" stroke="#E2C15A" stroke-width="1.5"/>
+        <rect x="44" y="20" width="32" height="12" rx="2" stroke="#E2C15A" stroke-width="1.5"/>
+        <path d="M50 48c4 6 16 6 20 0" stroke="#B9B9B9" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="60" cy="62" r="8" stroke="#E2C15A" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+        <text x="60" y="88" text-anchor="middle" fill="#B9B9B9" font-size="8" font-family="sans-serif">SHH</text>
+      </svg>`
+    },
+    {
+      id: 'umbrella',
+      name: 'Invisible Umbrella',
+      short: 'Protection you cannot see, hold or use.',
+      tag: 'Shields you from nothing. Weighs nothing. Costs something.',
+      price: 1499,
+      index: 99,
+      specs: [
+        { label: 'Material', value: 'Pure concept.' },
+        { label: 'Functionality', value: 'Theoretically infinite.' },
+        { label: 'Special feature', value: 'Completely undetectable.' },
+        { label: 'Luxury rating', value: 'Invisibly exclusive.' }
+      ],
+      svg: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 58 Q60 18 92 58" stroke="#E2C15A" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+        <path d="M60 58 V92" stroke="#B9B9B9" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <circle cx="60" cy="58" r="3" stroke="#E2C15A" stroke-width="1.2"/>
+        <path d="M40 58 Q50 48 60 58 Q70 48 80 58" stroke="#B9B9B9" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"/>
+      </svg>`
+    },
+    {
+      id: 'air',
+      name: 'Premium Air',
+      short: 'Ordinary air was never good enough.',
+      tag: 'Hand-selected atmosphere. Same as outside, but in a better bottle.',
+      price: 2499,
+      index: 94,
+      specs: [
+        { label: 'Material', value: 'Curated oxygen & nitrogen.' },
+        { label: 'Functionality', value: 'Breathable (allegedly).' },
+        { label: 'Special feature', value: 'Comes with a certificate of air.' },
+        { label: 'Luxury rating', value: 'Breathlessly premium.' }
+      ],
+      svg: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="24" width="40" height="72" rx="8" stroke="#E2C15A" stroke-width="1.5"/>
+        <rect x="48" y="16" width="24" height="12" rx="2" stroke="#E2C15A" stroke-width="1.5"/>
+        <circle cx="52" cy="50" r="4" stroke="#B9B9B9" stroke-width="1" opacity="0.7"/>
+        <circle cx="68" cy="62" r="6" stroke="#B9B9B9" stroke-width="1" opacity="0.5"/>
+        <circle cx="55" cy="78" r="3" stroke="#E2C15A" stroke-width="1" opacity="0.8"/>
+        <circle cx="70" cy="48" r="2.5" stroke="#B9B9B9" stroke-width="1" opacity="0.4"/>
+      </svg>`
+    },
+    {
+      id: 'notebook',
+      name: 'Unfinished Notebook',
+      short: 'For thoughts that never wanted to be completed.',
+      tag: 'Half the pages. All the potential. None of the closure.',
+      price: 799,
+      index: 91,
+      specs: [
+        { label: 'Material', value: 'Intentionally incomplete paper.' },
+        { label: 'Functionality', value: 'Stops mid-sentence.' },
+        { label: 'Special feature', value: 'Encourages abandonment.' },
+        { label: 'Luxury rating', value: 'Half-finished prestige.' }
+      ],
+      svg: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="22" width="60" height="76" rx="3" stroke="#E2C15A" stroke-width="1.5"/>
+        <path d="M38 38 H82" stroke="#B9B9B9" stroke-width="1"/>
+        <path d="M38 48 H70" stroke="#B9B9B9" stroke-width="1"/>
+        <path d="M38 58 H78" stroke="#B9B9B9" stroke-width="1"/>
+        <path d="M38 68 H55" stroke="#E2C15A" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <path d="M30 30 H22" stroke="#B9B9B9" stroke-width="1.2"/>
+        <path d="M30 50 H24" stroke="#B9B9B9" stroke-width="1.2"/>
+        <path d="M30 70 H22" stroke="#B9B9B9" stroke-width="1.2"/>
+      </svg>`
+    },
+    {
+      id: 'nothing',
+      name: 'Emergency Nothing Box',
+      short: 'Open when you need absolutely nothing.',
+      tag: 'The only box that delivers on its promise of emptiness.',
+      price: 1999,
+      index: 100,
+      specs: [
+        { label: 'Material', value: 'Void, carefully contained.' },
+        { label: 'Functionality', value: 'Contains nothing. Reliably.' },
+        { label: 'Special feature', value: 'Lid lifts to reveal absence.' },
+        { label: 'Luxury rating', value: 'Emptiness perfected.' }
+      ],
+      svg: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="40" width="64" height="48" rx="4" stroke="#E2C15A" stroke-width="1.5"/>
+        <path d="M28 48 H92" stroke="#E2C15A" stroke-width="1.2"/>
+        <path d="M40 40 L48 28 H72 L80 40" stroke="#B9B9B9" stroke-width="1.2"/>
+        <circle cx="60" cy="68" r="6" stroke="#E2C15A" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+        <path d="M57 68h6M60 65v6" stroke="#B9B9B9" stroke-width="1" opacity="0.5"/>
+      </svg>`
+    }
+  ];
+
+  // ---------- State ----------
+  let current = 0;
+  let isAnimating = false;
+  let cart = {}; // id -> qty
+  let selectedProduct = 0;
+  let logoClicks = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  // ---------- DOM refs ----------
+  const screens = document.querySelectorAll('.screen');
+  const curtain = document.getElementById('curtain');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progressNum = document.getElementById('progressNum');
+  const progressDots = document.getElementById('progressDots');
+  const cartBtn = document.getElementById('cartBtn');
+  const cartCount = document.getElementById('cartCount');
+  const toast = document.getElementById('toast');
+  const loader = document.getElementById('loader');
+  const loaderBar = document.getElementById('loaderBar');
+  const loaderPercent = document.getElementById('loaderPercent');
+  const cursor = document.getElementById('cursor');
+  const cursorFollower = document.getElementById('cursorFollower');
+
+  // ---------- Loader ----------
+  function runLoader() {
+    let p = 0;
+    const iv = setInterval(() => {
+      p += Math.random() * 18 + 8;
+      if (p >= 100) {
+        p = 100;
+        clearInterval(iv);
+        setTimeout(() => loader.classList.add('hidden'), 400);
+      }
+      loaderBar.style.width = p + '%';
+      loaderPercent.textContent = Math.floor(p) + '%';
+    }, 120);
+  }
+
+  // ---------- Progress dots ----------
+  function buildDots() {
+    progressDots.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const b = document.createElement('button');
+      b.className = 'progress-dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', 'Go to room ' + (i + 1));
+      b.dataset.index = i;
+      b.addEventListener('click', () => goTo(i));
+      progressDots.appendChild(b);
+    }
+  }
+
+  // ---------- Navigation ----------
+  function updateNav() {
+    prevBtn.classList.toggle('disabled', current === 0);
+    nextBtn.classList.toggle('disabled', current === 5);
+    progressNum.textContent = String(current + 1).padStart(2, '0') + ' / 06';
+    progressDots.querySelectorAll('.progress-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function goTo(index, dir) {
+    if (isAnimating || index === current || index < 0 || index > 5) return;
+    isAnimating = true;
+    const direction = dir || (index > current ? 'forward' : 'backward');
+
+    // Phase 1: cover
+    curtain.className = 'curtain ' + direction + ' covering';
+
+    setTimeout(() => {
+      // Switch screens while covered
+      screens[current].classList.remove('active');
+      current = index;
+      screens[current].classList.add('active');
+      updateNav();
+
+      // Phase 2: reveal
+      curtain.className = 'curtain ' + direction + ' revealing';
+
+      setTimeout(() => {
+        curtain.className = 'curtain';
+        isAnimating = false;
+      }, 600);
+    }, 580);
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1, 'backward'));
+  nextBtn.addEventListener('click', () => goTo(current + 1, 'forward'));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') goTo(current + 1, 'forward');
+    if (e.key === 'ArrowLeft') goTo(current - 1, 'backward');
+    if (e.key === 'Home') goTo(0, 'backward');
+    if (e.key === 'End') goTo(5, 'forward');
+  });
+
+  // Touch swipe
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    const dy = e.changedTouches[0].screenY - touchStartY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) goTo(current + 1, 'forward');
+      else goTo(current - 1, 'backward');
+    }
+  }, { passive: true });
+
+  // Data-goto buttons
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-goto]');
+    if (btn) {
+      const idx = parseInt(btn.dataset.goto, 10);
+      goTo(idx, idx > current ? 'forward' : 'backward');
+    }
+  });
+
+  cartBtn.addEventListener('click', () => goTo(4, current < 4 ? 'forward' : 'backward'));
+
+  // ---------- Cursor ----------
+  let mouseX = 0, mouseY = 0, folX = 0, folY = 0;
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateFollower() {
+    folX += (mouseX - folX) * 0.15;
+    folY += (mouseY - folY) * 0.15;
+    cursorFollower.style.left = folX + 'px';
+    cursorFollower.style.top = folY + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  document.querySelectorAll('button, a, .product-card, .s04-thumb, .progress-dot').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.classList.add('expanded');
+      cursor.setAttribute('data-label', el.dataset.cursor || 'Why?');
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.classList.remove('expanded');
+    });
+  });
+
+  // ---------- Screen 01 – 3D box + parallax ----------
+  const productBox = document.getElementById('productBox');
+  const s01Visual = document.getElementById('s01Visual');
+  const floatObjs = document.querySelectorAll('.floating-obj');
+
+  document.addEventListener('mousemove', (e) => {
+    if (current !== 0) return;
+    const rect = s01Visual.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / rect.width;
+    const dy = (e.clientY - cy) / rect.height;
+    productBox.style.transform = `rotateY(${dx * 28}deg) rotateX(${-dy * 18}deg)`;
+
+    floatObjs.forEach(obj => {
+      const depth = parseFloat(obj.dataset.depth) || 0.3;
+      obj.style.transform = `translate(${dx * 40 * depth}px, ${dy * 30 * depth}px)`;
+    });
+  });
+
+  // Gentle idle float
+  let idleT = 0;
+  function idleFloat() {
+    idleT += 0.008;
+    if (current === 0) {
+      productBox.style.transform += ` translateY(${Math.sin(idleT) * 4}px)`;
+    }
+    requestAnimationFrame(idleFloat);
+  }
+  // Note: we keep the mousemove transform primary; idle is subtle via CSS if needed
+
+  // ---------- Screen 03 – Gallery ----------
+  const gallery = document.getElementById('gallery');
+  function buildGallery() {
+    gallery.innerHTML = '';
+    PRODUCTS.forEach((p, i) => {
+      const card = document.createElement('article');
+      card.className = 'product-card';
+      card.setAttribute('role', 'listitem');
+      card.dataset.cursor = 'Explore';
+      card.innerHTML = `
+        <div class="useless-index">
+          <span>USENESS ${p.index}%</span>
+          <div class="useless-bar"><span style="--index:${p.index}%"></span></div>
+        </div>
+        <div class="product-plinth">${p.svg}</div>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.short}</p>
+        <div class="product-price">₹${p.price.toLocaleString('en-IN')}</div>
+        <button class="btn btn-ghost" style="border-color:rgba(245,240,232,0.3);color:var(--ivory);padding:0.7rem 1.2rem;font-size:0.7rem;" data-explore="${i}">
+          <span class="btn-text">Explore Product</span>
+        </button>
+      `;
+      // Tilt on hover (desktop)
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+      gallery.appendChild(card);
+    });
+
+    gallery.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-explore]');
+      if (btn) {
+        selectedProduct = parseInt(btn.dataset.explore, 10);
+        updateProductView();
+        goTo(3, 'forward');
+      }
+    });
+  }
+
+  // ---------- Screen 04 – Product view ----------
+  function updateProductView() {
+    const p = PRODUCTS[selectedProduct];
+    document.getElementById('s04Name').textContent = p.name;
+    document.getElementById('s04Tag').textContent = p.tag;
+    document.getElementById('s04Price').textContent = '₹' + p.price.toLocaleString('en-IN');
+    document.getElementById('s04Art').innerHTML = p.svg;
+    const specs = document.getElementById('s04Specs');
+    specs.innerHTML = p.specs.map(s => `<li><strong>${s.label}</strong> ${s.value}</li>`).join('');
+
+    document.querySelectorAll('.s04-thumb').forEach((t, i) => {
+      t.classList.toggle('active', i === selectedProduct);
+    });
+  }
+
+  function buildThumbs() {
+    const wrap = document.getElementById('s04Thumbs');
+    wrap.innerHTML = '';
+    PRODUCTS.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.className = 's04-thumb' + (i === 0 ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', p.name);
+      b.innerHTML = p.svg;
+      b.addEventListener('click', () => {
+        selectedProduct = i;
+        updateProductView();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  // Parallax art on screen 04
+  const s04Art = document.getElementById('s04Art');
+  document.addEventListener('mousemove', (e) => {
+    if (current !== 3) return;
+    const dx = (e.clientX / window.innerWidth - 0.5) * 16;
+    const dy = (e.clientY / window.innerHeight - 0.5) * 12;
+    s04Art.style.transform = `translate(${dx}px, ${dy}px)`;
+  });
+
+  // ---------- Cart ----------
+  function getCartCount() {
+    return Object.values(cart).reduce((a, b) => a + b, 0);
+  }
+
+  function updateCartBadge() {
+    const n = getCartCount();
+    cartCount.textContent = n;
+    cartCount.classList.toggle('show', n > 0);
+    cartCount.classList.remove('bump');
+    void cartCount.offsetWidth;
+    if (n > 0) cartCount.classList.add('bump');
+  }
+
+  function formatINR(n) {
+    return '₹' + n.toLocaleString('en-IN');
+  }
+
+  function renderCart() {
+    const empty = document.getElementById('cartEmpty');
+    const filled = document.getElementById('cartFilled');
+    const list = document.getElementById('cartList');
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+
+    if (ids.length === 0) {
+      empty.classList.remove('hidden');
+      filled.classList.add('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+    filled.classList.remove('hidden');
+
+    let total = 0;
+    list.innerHTML = ids.map(id => {
+      const p = PRODUCTS.find(x => x.id === id);
+      const qty = cart[id];
+      total += p.price * qty;
+      return `
+        <div class="cart-item" data-id="${id}">
+          <div class="cart-item-art">${p.svg}</div>
+          <div>
+            <div class="cart-item-name">${p.name}</div>
+            <div class="cart-item-price">${formatINR(p.price)}</div>
+          </div>
+          <div class="cart-item-controls">
+            <div class="qty-row">
+              <button class="qty-btn" data-action="dec" aria-label="Decrease quantity">−</button>
+              <span class="qty-val">${qty}</span>
+              <button class="qty-btn" data-action="inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="remove-btn" data-action="remove">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('cartTotal').textContent = formatINR(total);
+
+    list.querySelectorAll('.cart-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        const action = e.target.dataset.action;
+        const id = item.dataset.id;
+        if (!action) return;
+        if (action === 'inc') cart[id]++;
+        if (action === 'dec') {
+          cart[id]--;
+          if (cart[id] <= 0) delete cart[id];
+        }
+        if (action === 'remove') delete cart[id];
+        updateCartBadge();
+        renderCart();
+      });
+    });
+  }
+
+  document.getElementById('addToCartBtn').addEventListener('click', () => {
+    const p = PRODUCTS[selectedProduct];
+    cart[p.id] = (cart[p.id] || 0) + 1;
+    updateCartBadge();
+    showToast('Added to your collection of nothing');
+  });
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  // Checkout
+  const checkoutOverlay = document.getElementById('checkoutOverlay');
+  const checkoutStatus = document.getElementById('checkoutStatus');
+  const checkoutProcessing = document.getElementById('checkoutProcessing');
+  const checkoutSuccess = document.getElementById('checkoutSuccess');
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    if (getCartCount() === 0) return;
+    checkoutOverlay.classList.add('show');
+    checkoutProcessing.classList.remove('hidden');
+    checkoutSuccess.classList.add('hidden');
+
+    const messages = [
+      'Locating nothing…',
+      'Wrapping air…',
+      'Polishing the invisible…',
+      'Validating emptiness…',
+      'Finalizing your lack of need…'
+    ];
+    let i = 0;
+    checkoutStatus.textContent = messages[0];
+    const iv = setInterval(() => {
+      i++;
+      if (i < messages.length) {
+        checkoutStatus.textContent = messages[i];
+      } else {
+        clearInterval(iv);
+        // Success
+        checkoutProcessing.classList.add('hidden');
+        checkoutSuccess.classList.remove('hidden');
+        buildReceipt();
+        spawnConfetti();
+        // Clear cart after purchase
+        cart = {};
+        updateCartBadge();
+        renderCart();
+      }
+    }, 900);
+  });
+
+  function buildReceipt() {
+    const orderNo = 'TMUC-' + Date.now().toString(36).toUpperCase().slice(-8);
+    const date = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+    let total = 0;
+    // We already cleared cart, so show a symbolic total from last state — instead keep a snapshot
+    // For simplicity show a fixed celebratory receipt
+    document.getElementById('receipt').innerHTML = `
+      <div class="receipt-title">Certificate of Uselessness</div>
+      <div class="receipt-row"><span>Order</span><span>${orderNo}</span></div>
+      <div class="receipt-row"><span>Date</span><span>${date}</span></div>
+      <div class="receipt-row"><span>Status</span><span>Beautifully unnecessary</span></div>
+      <div class="receipt-row" style="margin-top:0.75rem;font-weight:600;"><span>Outcome</span><span>Nothing delivered</span></div>
+    `;
+  }
+
+  function spawnConfetti() {
+    const c = document.getElementById('confetti');
+    c.innerHTML = '';
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.animationDelay = (Math.random() * 0.8) + 's';
+      s.style.width = (4 + Math.random() * 8) + 'px';
+      s.style.height = s.style.width;
+      s.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+      c.appendChild(s);
+    }
+  }
+
+  document.getElementById('checkoutDone').addEventListener('click', () => {
+    checkoutOverlay.classList.remove('show');
+  });
+
+  // ---------- Easter egg ----------
+  const emblem = document.getElementById('companyEmblem');
+  if (emblem) {
+    emblem.style.cursor = 'pointer';
+    emblem.addEventListener('click', () => {
+      logoClicks++;
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        document.getElementById('easterEgg').classList.add('show');
+      }
+    });
+  }
+  document.getElementById('easterClose').addEventListener('click', () => {
+    document.getElementById('easterEgg').classList.remove('show');
+  });
+
+  // Also allow clicking the S06 logo
+  document.getElementById('s06Logo').addEventListener('click', () => {
+    logoClicks++;
+    if (logoClicks >= 5) {
+      logoClicks = 0;
+      document.getElementById('easterEgg').classList.add('show');
+    }
+  });
+
+  // ---------- Tab title prank ----------
+  const originalTitle = document.title;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      document.title = 'Still wasting time? · TMUC';
+    } else {
+      document.title = originalTitle;
+    }
+  });
+
+  // ---------- Init ----------
+  buildDots();
+  buildGallery();
+  buildThumbs();
+  updateProductView();
+  updateNav();
+  updateCartBadge();
+  renderCart();
+  runLoader();
+
+  // Prevent pull-to-refresh / overscroll bounce on body
+  document.body.addEventListener('touchmove', (e) => {
+    if (e.target.closest('.screen-inner, .gallery')) return;
+    // allow inner scroll only
+  }, { passive: true });
+
+})();
+</script>
+</body>
+</html>
